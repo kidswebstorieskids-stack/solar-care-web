@@ -1,0 +1,4 @@
+import {createServerClient} from '@supabase/ssr';import {cookies} from 'next/headers';import {redirect} from 'next/navigation';
+export const ready=()=>!!(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+export async function db(){const jar=await cookies();return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{cookies:{getAll(){return jar.getAll()},setAll(items){try{items.forEach(({name,value,options})=>jar.set(name,value,options))}catch{}}}})}
+export async function auth(){if(!ready())redirect('/login?setup=1');const client=await db();const {data:{user}}=await client.auth.getUser();if(!user)redirect('/login');const {data:profile}=await client.from('profiles').select('role,full_name').eq('id',user.id).single();if(!profile)redirect('/login?profile=1');return {client,user,role:profile.role as string,name:profile.full_name as string}}

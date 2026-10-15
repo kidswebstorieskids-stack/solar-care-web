@@ -1,0 +1,1 @@
+import {redirect} from 'next/navigation';export default function Page(){return <main><div className="panel"><h1>Daily Meter Readings</h1><p>This module is reserved for the next development phase. No private data is displayed or collected here yet.</p><a href="/dashboard">Back to dashboard</a></div></main>}

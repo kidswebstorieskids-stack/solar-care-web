@@ -1,55 +1,20 @@
-# SolarCare - Professional Solar Maintenance & Service
+# SolarOps v2 — clean starting application
 
-A clean, modern landing page for SolarCare — a professional solar maintenance and service platform that helps residential and commercial solar owners keep their systems clean, safe, and performing efficiently.
+This is a clean **login and dashboard starter**, not a finished O&M management system. It contains no customer data, employee data or historical WhatsApp exports.
 
-**Live Version:** [View Website](https://kidswebstorieskids-stack.github.io/solar-care-web/)
+## What works
+- Next.js App Router routes: `/login`, `/dashboard`, `/plants`, `/readings`, `/reports`.
+- Supabase email/password login if environment variables are configured.
+- Dashboard checks current user and reads role from `public.profiles`.
+- Sign out.
 
-![SolarCare Website Screenshot](preview.png)
+## What is NOT complete
+- Server-side route protection, full role-based access enforcement, plant CRUD, engineer forms, PDF/Excel reporting, historical import, and production security audit.
+- The dashboard is not safe for real customer data until server-side authorization and RLS are verified.
 
-## Features
-
-- **Single-File Design:** Everything is in `index.html` (HTML + CSS + embedded base64 images). No external dependencies except Google Fonts (Inter).
-- **Fully Responsive:** Looks great on desktop, tablet, and mobile.
-- **Modern UI:** Clean, professional aesthetic with a green (#008543) brand accent.
-- **All Content Included:** Hero, Stats, 14 Service Cards, 9-Step Process, About Section, CTA Banner, and Footer.
-- **Real Content:** No dummy text or placeholder images — uses actual company details and assets.
-
-## Sections
-
-1. **Navigation:** Sticky header with logo and call-to-action button.
-2. **Hero Section:** Bold headline, tagline, and action buttons over a hero background image.
-3. **Stats Bar:** Key metrics (100+ MW Managed, 5+ Years Experience, etc.).
-4. **Services Grid:** 14 detailed service cards (Cleaning, SCADA, Maintenance, etc.).
-5. **How It Works:** 9-step process explaining the workflow.
-6. **About Us:** Company description and key value propositions.
-7. **Call to Action:** Green banner encouraging users to book a site visit.
-8. **Footer:** Contact information, quick links, and branding.
-
-## Project Structure
-
-```
-solar-care-web/
-├── index.html   # The complete website (single file)
-└── README.md    # This file
-```
-
-## How to Run Locally
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/kidswebstorieskids-stack/solar-care-web.git
-   ```
-2. Open `index.html` in any modern web browser.
-
-*No server or build tools required.*
-
-## Technologies Used
-
-- HTML5
-- CSS3 (Custom Properties / Variables)
-- Google Fonts (Inter)
-- Base64 Embedded Images (Logo + Hero)
-
-## License
-
-This project is open source. Feel free to use it as a template for your own solar or energy-related projects.
+## Deploy
+1. Upload the extracted source files (not this ZIP) to the root of a PRIVATE GitHub repository.
+2. Import the repo into Vercel, framework Next.js, root `./`.
+3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel.
+4. Deploy. Visit `/login`.
+5. For first testing use fictional data only. Never commit `.env.local`, database passwords, or private exports.
