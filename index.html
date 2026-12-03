@@ -3,70 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SolarCare — Enterprise Utility-Scale Solar O&M & AMC Platform</title>
-  <meta name="description" content="SolarCare provides enterprise-grade Operation & Maintenance (O&M) and AMC services for utility-scale and industrial solar plants across India. 100+ MW managed.">
-  
-  <!-- Fonts: Inter & JetBrains Mono -->
+  <title>SolarCare — Utility-Scale Solar O&M & AMC Platform in India</title>
+  <meta name="description" content="SolarCare delivers enterprise-grade Operation & Maintenance (O&M) and AMC services for utility-scale and industrial solar plants across India. 100+ MW managed, 24x7 SCADA monitoring.">
+  <meta name="theme-color" content="#008543">
+  <meta name="author" content="SolarCare">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SolarCare — Utility-Scale Solar O&M & AMC Platform">
+  <meta property="og:description" content="Enterprise-grade solar O&M and AMC services across India. 100+ MW managed, 24x7 SCADA monitoring, rapid breakdown response.">
+  <meta property="og:image" content="assets/hero-bg.jpg">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SolarCare — Utility-Scale Solar O&M & AMC Platform">
+  <meta name="twitter:description" content="Enterprise-grade solar O&M and AMC services across India. 100+ MW managed, 24x7 SCADA monitoring.">
+  <meta name="twitter:image" content="assets/hero-bg.jpg">
+
+  <!-- Inline SVG favicon (no extra request) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23008543'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cg stroke='%23fff' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='16' y1='3' x2='16' y2='6'/%3E%3Cline x1='16' y1='26' x2='16' y2='29'/%3E%3Cline x1='3' y1='16' x2='6' y2='16'/%3E%3Cline x1='26' y1='16' x2='29' y2='16'/%3E%3C/g%3E%3C/svg%3E">
+
+  <!-- Fonts: Inter + JetBrains Mono (preconnect + swap = non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Preload hero image for fast LCP -->
+  <link rel="preload" as="image" href="assets/hero-bg.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "SolarCare",
+    "description": "Enterprise-grade solar Operation & Maintenance (O&M) and AMC services for utility-scale and industrial solar plants across India.",
+    "image": "assets/hero-bg.jpg",
+    "telephone": "+91 91064 31443",
+    "email": "support.solarcare@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Marvella Corridors Complex, 416, Vesu",
+      "addressLocality": "Surat",
+      "addressRegion": "Gujarat",
+      "postalCode": "395007",
+      "addressCountry": "IN"
+    },
+    "areaServed": "IN"
+  }
+  </script>
 
   <style>
-    /* ==========================================================================
-       DESIGN SYSTEM: Clean, Minimal, Enterprise Utility-Grade (Stripe / Linear visual language)
-       ========================================================================== */
     :root {
-      /* Brand Color System */
       --brand-green: #008543;
       --brand-green-hover: #006b35;
       --brand-green-light: #e6f5ec;
       --brand-green-glow: rgba(0, 133, 67, 0.15);
-      
-      /* Dark Canvas System (Linear/Vercel Aesthetic) */
       --bg-dark: #08090a;
       --bg-dark-panel: #0f1011;
       --bg-dark-surface: #191a1b;
       --bg-dark-border: rgba(255, 255, 255, 0.08);
       --bg-dark-border-subtle: rgba(255, 255, 255, 0.05);
-
-      /* Light Canvas System (Stripe Aesthetic) */
       --bg-light: #ffffff;
       --bg-light-subtle: #f8faf9;
       --bg-light-surface: #f1f5f3;
       --border-light: #e2e8e5;
       --border-light-strong: #cbd5d0;
-
-      /* Typography Colors */
       --text-dark-primary: #131c2d;
       --text-dark-secondary: #4a5568;
       --text-dark-muted: #718096;
-
       --text-light-primary: #f7f8f8;
       --text-light-secondary: #d0d6e0;
       --text-light-muted: #8a8f98;
-
-      /* Radii */
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 16px;
       --radius-xl: 24px;
       --radius-pill: 9999px;
-
-      /* Transitions */
-      --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --t-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      --t-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --t-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
-    /* Reset */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-feature-settings: "cv01", "ss03";
       color: var(--text-dark-primary);
       background-color: var(--bg-light);
       line-height: 1.5;
@@ -76,691 +96,187 @@
     img { max-width: 100%; height: auto; display: block; }
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 
-    /* Utility Container */
-    .container {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
+    .icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.15em; }
 
-    /* Section Overline Badge */
     .section-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--brand-green-light);
-      color: var(--brand-green);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: var(--brand-green-light); color: var(--brand-green);
+      font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 16px;
     }
-    .section-badge i { width: 14px; height: 14px; }
+    .section-badge .icon { width: 14px; height: 14px; }
+    .section-header { text-align: center; max-width: 760px; margin: 0 auto 64px auto; }
+    .section-header h2 { font-size: 2.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--text-dark-primary); margin-bottom: 20px; }
+    .section-header p { font-size: 1.125rem; color: var(--text-dark-secondary); line-height: 1.6; }
 
-    /* Section Header */
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 64px auto;
-    }
-    .section-header h2 {
-      font-size: 2.75rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--text-dark-primary);
-      margin-bottom: 20px;
-    }
-    .section-header p {
-      font-size: 1.125rem;
-      color: var(--text-dark-secondary);
-      line-height: 1.6;
-    }
-
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 28px;
-      border-radius: var(--radius-md);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      transition: var(--transition-normal);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 28px; border-radius: var(--radius-md);
+      font-size: 0.9375rem; font-weight: 600; transition: var(--t-normal); white-space: nowrap;
     }
-    .btn-primary {
-      background: var(--brand-green);
-      color: #ffffff;
-      box-shadow: 0 4px 14px var(--brand-green-glow);
-    }
-    .btn-primary:hover {
-      background: var(--brand-green-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px var(--brand-green-glow);
-    }
-    .btn-secondary {
-      background: var(--bg-dark-surface);
-      color: var(--text-light-primary);
-      border: 1px solid var(--bg-dark-border);
-    }
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.2);
-    }
-    .btn-light-outline {
-      background: transparent;
-      color: var(--text-dark-primary);
-      border: 1.5px solid var(--border-light-strong);
-    }
-    .btn-light-outline:hover {
-      border-color: var(--brand-green);
-      color: var(--brand-green);
-      background: var(--brand-green-light);
-    }
+    .btn .icon { width: 18px; height: 18px; }
+    .btn-primary { background: var(--brand-green); color: #fff; box-shadow: 0 4px 14px var(--brand-green-glow); }
+    .btn-primary:hover { background: var(--brand-green-hover); transform: translateY(-2px); box-shadow: 0 6px 20px var(--brand-green-glow); }
+    .btn-secondary { background: var(--bg-dark-surface); color: var(--text-light-primary); border: 1px solid var(--bg-dark-border); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+    .btn-light-outline { background: transparent; color: var(--text-dark-primary); border: 1.5px solid var(--border-light-strong); }
+    .btn-light-outline:hover { border-color: var(--brand-green); color: var(--brand-green); background: var(--brand-green-light); }
 
-    /* ==========================================================================
-       1. NAVIGATION BAR
-       ========================================================================== */
+    /* NAV */
     header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
+      position: sticky; top: 0; z-index: 1000;
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-light);
-      transition: var(--transition-normal);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--t-normal), box-shadow var(--t-normal);
     }
-    header.site-header .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 80px;
-    }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.45rem;
-      letter-spacing: -0.03em;
-      color: var(--text-dark-primary);
-    }
-    .brand-logo img {
-      height: 42px;
-      width: auto;
-      object-fit: contain;
-    }
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      list-style: none;
-    }
-    .nav-link {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--text-dark-secondary);
-      transition: var(--transition-fast);
-      position: relative;
-    }
-    .nav-link:hover {
-      color: var(--brand-green);
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    
-    /* Mobile Menu Toggle */
-    .mobile-menu-btn {
-      display: none;
-      padding: 8px;
-      color: var(--text-dark-primary);
-      border-radius: var(--radius-sm);
-    }
-    .mobile-menu-btn i { width: 26px; height: 26px; }
-
-    /* Mobile Navigation Drawer */
+    header.site-header.scrolled { border-bottom-color: var(--border-light); box-shadow: 0 4px 24px rgba(19,28,45,0.05); }
+    header.site-header .container { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+    .brand-logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; color: var(--text-dark-primary); }
+    .brand-logo img { height: 42px; width: auto; object-fit: contain; }
+    .nav-menu { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-link { font-size: 0.9375rem; font-weight: 500; color: var(--text-dark-secondary); transition: var(--t-fast); position: relative; }
+    .nav-link:hover, .nav-link.active { color: var(--brand-green); }
+    .nav-link.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; background: var(--brand-green); border-radius: 2px; }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .mobile-menu-btn { display: none; padding: 8px; color: var(--text-dark-primary); border-radius: var(--radius-sm); }
+    .mobile-menu-btn .icon { width: 26px; height: 26px; }
     .mobile-nav-drawer {
-      position: fixed;
-      top: 80px;
-      left: 0;
-      width: 100%;
-      height: calc(100vh - 80px);
-      background: #ffffff;
-      z-index: 999;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      transform: translateX(100%);
-      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-      overflow-y: auto;
+      position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px);
+      background: #fff; z-index: 999; padding: 32px;
+      display: flex; flex-direction: column; gap: 24px;
+      transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1); overflow-y: auto;
     }
-    .mobile-nav-drawer.active {
-      transform: translateX(0);
-    }
-    .mobile-nav-link {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text-dark-primary);
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
+    .mobile-nav-drawer.active { transform: translateX(0); }
+    .mobile-nav-link { font-size: 1.25rem; font-weight: 600; color: var(--text-dark-primary); padding: 12px 0; border-bottom: 1px solid var(--border-light); }
 
-    /* ==========================================================================
-       2. HERO SECTION (Utility-Scale Enterprise Aesthetic)
-       ========================================================================== */
-    .hero-section {
-      position: relative;
-      background-color: var(--bg-dark);
-      color: var(--text-light-primary);
-      padding: 120px 0 140px 0;
-      overflow: hidden;
-    }
-    .hero-bg-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      opacity: 0.35;
-      mix-blend-mode: luminosity;
-    }
-    .hero-bg-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: blur(2px);
-    }
-    .hero-overlay-gradient {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: radial-gradient(circle at 60% 30%, rgba(0, 133, 67, 0.25) 0%, transparent 60%),
-                  linear-gradient(180deg, rgba(8, 9, 10, 0.8) 0%, #08090a 100%);
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .hero-text h1 {
-      font-size: 3.75rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      margin-bottom: 24px;
-      color: #ffffff;
-    }
-    .hero-text h1 span {
-      background: linear-gradient(135deg, #008543 0%, #4de08e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-text p {
-      font-size: 1.25rem;
-      line-height: 1.6;
-      color: var(--text-light-secondary);
-      margin-bottom: 40px;
-      max-width: 580px;
-    }
-    .hero-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    
-    /* Hero Console / Live SCADA Widget Mockup */
-    .hero-scada-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-    }
-    .scada-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 24px;
-    }
-    .scada-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #4de08e;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #4de08e;
-      box-shadow: 0 0 12px #4de08e;
-      animation: pulse-green 2s infinite;
-    }
-    @keyframes pulse-green {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
-    }
-    .scada-metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .scada-metric-box {
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-    .scada-metric-label {
-      font-size: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      color: var(--text-light-muted);
-      margin-bottom: 8px;
-    }
-    .scada-metric-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-    }
+    /* HERO */
+    .hero-section { position: relative; background-color: var(--bg-dark); color: var(--text-light-primary); padding: 120px 0 140px 0; overflow: hidden; }
+    .hero-bg-media { position: absolute; inset: 0; z-index: 0; opacity: 0.35; mix-blend-mode: luminosity; }
+    .hero-bg-media img { width: 100%; height: 100%; object-fit: cover; filter: blur(2px); }
+    .hero-overlay-gradient { position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 60% 30%, rgba(0, 133, 67, 0.25) 0%, transparent 60%), linear-gradient(180deg, rgba(8, 9, 10, 0.8) 0%, #08090a 100%); }
+    .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+    .hero-text h1 { font-size: 3.75rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 24px; color: #fff; }
+    .hero-text h1 span { background: linear-gradient(135deg, #008543 0%, #4de08e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-text p { font-size: 1.25rem; line-height: 1.6; color: var(--text-light-secondary); margin-bottom: 40px; max-width: 580px; }
+    .hero-cta-group { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
-    /* ==========================================================================
-       3. ENTERPRISE PROOF / METRICS BAR
-       ========================================================================== */
-    .metrics-bar {
-      background: var(--bg-dark-panel);
-      border-y: 1px solid var(--bg-dark-border);
-      padding: 48px 0;
-    }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px;
-    }
-    .metric-card {
-      text-align: center;
-      padding: 0 16px;
-      border-right: 1px solid var(--bg-dark-border-subtle);
-    }
+    .hero-scada-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-lg); padding: 28px; backdrop-filter: blur(20px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .scada-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 24px; }
+    .scada-status { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 600; color: #4de08e; font-family: 'JetBrains Mono', monospace; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #4de08e; box-shadow: 0 0 12px #4de08e; animation: pulse-green 2s infinite; }
+    @keyframes pulse-green { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+    .scada-metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .scada-metric-box { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: var(--radius-md); padding: 16px; }
+    .scada-metric-label { font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; color: var(--text-light-muted); margin-bottom: 8px; }
+    .scada-metric-value { font-size: 1.5rem; font-weight: 700; color: #fff; font-family: 'JetBrains Mono', monospace; }
+
+    /* METRICS BAR */
+    .metrics-bar { background: var(--bg-dark-panel); border-top: 1px solid var(--bg-dark-border); border-bottom: 1px solid var(--bg-dark-border); padding: 48px 0; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .metric-card { text-align: center; padding: 0 16px; border-right: 1px solid var(--bg-dark-border-subtle); }
     .metric-card:last-child { border-right: none; }
-    .metric-val {
-      font-size: 3rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--brand-green);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .metric-lbl {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--text-light-secondary);
-    }
+    .metric-val { font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; color: var(--brand-green); line-height: 1; margin-bottom: 8px; }
+    .metric-lbl { font-size: 0.9375rem; font-weight: 500; color: var(--text-light-secondary); }
 
-    /* ==========================================================================
-       4. SERVICES / CAPABILITIES SECTION (Linear/Stripe Bento Grid)
-       ========================================================================== */
-    .services-section {
-      padding: 120px 0;
-      background: var(--bg-light);
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .service-card {
-      background: var(--bg-light-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      transition: var(--transition-normal);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(0, 133, 67, 0.08);
-      border-color: var(--border-light-strong);
-    }
-    .service-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-md);
-      background: var(--brand-green-light);
-      color: var(--brand-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-    .service-icon-box i { width: 26px; height: 26px; }
-    .service-card h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      color: var(--text-dark-primary);
-    }
-    .service-card p {
-      font-size: 0.95rem;
-      color: var(--text-dark-secondary);
-      line-height: 1.6;
-    }
+    /* SERVICES */
+    .services-section { padding: 120px 0; background: var(--bg-light); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .service-card { background: var(--bg-light-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 36px; transition: var(--t-normal); display: flex; flex-direction: column; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0, 133, 67, 0.08); border-color: var(--border-light-strong); }
+    .service-icon-box { width: 52px; height: 52px; border-radius: var(--radius-md); background: var(--brand-green-light); color: var(--brand-green); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .service-icon-box .icon { width: 26px; height: 26px; }
+    .service-card h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--text-dark-primary); }
+    .service-card p { font-size: 0.95rem; color: var(--text-dark-secondary); line-height: 1.6; }
 
-    /* ==========================================================================
-       5. FEATURED PROJECTS PORTFOLIO (WITH DEEP DETAILS)
-       ========================================================================== */
-    .projects-section {
-      padding: 120px 0;
-      background: var(--bg-light-subtle);
-      border-top: 1px solid var(--border-light);
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 40px;
-    }
-    .project-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-      transition: var(--transition-slow);
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-    }
-    .project-image-wrapper {
-      position: relative;
-      height: 280px;
-      overflow: hidden;
-      background: var(--bg-dark);
-    }
-    .project-image-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .project-card:hover .project-image-wrapper img {
-      transform: scale(1.05);
-    }
-    .project-capacity-tag {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: var(--brand-green);
-      color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 0.875rem;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-    .project-body {
-      padding: 36px;
-    }
-    .project-body h3 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-      color: var(--text-dark-primary);
-    }
-    .project-location {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--brand-green);
-      margin-bottom: 16px;
-    }
-    .project-description {
-      font-size: 0.95rem;
-      color: var(--text-dark-secondary);
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-    
-    /* Expandable Technical Scope Details */
-    .project-details-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--brand-green);
-      cursor: pointer;
-      padding: 0;
-    }
-    .project-details-btn i { transition: transform 0.3s; }
-    .project-details-btn.open i { transform: rotate(180deg); }
-    .project-spec-drawer {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-light);
-      background: var(--bg-light-subtle);
-      padding: 20px;
-      border-radius: var(--radius-md);
-    }
+    /* PROJECTS */
+    .projects-section { padding: 120px 0; background: var(--bg-light-subtle); border-top: 1px solid var(--border-light); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .project-card { background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: var(--t-slow); }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+    .project-image-wrapper { position: relative; height: 280px; overflow: hidden; background: var(--bg-dark); }
+    .project-image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    .project-card:hover .project-image-wrapper img { transform: scale(1.05); }
+    .project-capacity-tag { position: absolute; top: 20px; right: 20px; background: var(--brand-green); color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.875rem; padding: 6px 14px; border-radius: var(--radius-pill); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .project-body { padding: 36px; }
+    .project-body h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--text-dark-primary); }
+    .project-location { display: flex; align-items: center; gap: 6px; font-size: 0.9375rem; font-weight: 600; color: var(--brand-green); margin-bottom: 16px; }
+    .project-location .icon { width: 16px; height: 16px; }
+    .project-description { font-size: 0.95rem; color: var(--text-dark-secondary); line-height: 1.6; margin-bottom: 24px; }
+    .project-details-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 600; color: var(--brand-green); cursor: pointer; padding: 0; }
+    .project-details-btn .icon { transition: transform 0.3s; width: 18px; height: 18px; }
+    .project-details-btn.open .icon { transform: rotate(180deg); }
+    .project-spec-drawer { display: none; margin-top: 20px; padding: 20px; border-top: 1px solid var(--border-light); background: var(--bg-light-subtle); border-radius: var(--radius-md); }
     .project-spec-drawer.active { display: block; }
-    .spec-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      font-size: 0.875rem;
-      color: var(--text-dark-secondary);
-    }
-    .spec-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .spec-list li i { color: var(--brand-green); width: 16px; height: 16px; }
+    .spec-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.875rem; color: var(--text-dark-secondary); }
+    .spec-list li { display: flex; align-items: center; gap: 8px; }
+    .spec-list li .icon { color: var(--brand-green); width: 16px; height: 16px; }
 
-    /* ==========================================================================
-       6. HOW IT WORKS / EXECUTION WORKFLOW
-       ========================================================================== */
-    .workflow-section {
-      padding: 120px 0;
-      background: #ffffff;
-    }
-    .workflow-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-    .workflow-step-card {
-      position: relative;
-      background: var(--bg-light-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-    }
-    .step-idx {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--brand-green);
-      margin-bottom: 16px;
-    }
-    .workflow-step-card h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .workflow-step-card p {
-      font-size: 0.9375rem;
-      color: var(--text-dark-secondary);
-      line-height: 1.6;
-    }
+    /* WORKFLOW */
+    .workflow-section { padding: 120px 0; background: #fff; }
+    .workflow-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .workflow-step-card { position: relative; background: var(--bg-light-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 32px; }
+    .step-idx { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 800; color: var(--brand-green); margin-bottom: 16px; }
+    .workflow-step-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .workflow-step-card p { font-size: 0.9375rem; color: var(--text-dark-secondary); line-height: 1.6; }
 
-    /* ==========================================================================
-       7. ABOUT & ENTERPRISE COMPLIANCE
-       ========================================================================== */
-    .about-section {
-      padding: 120px 0;
-      background: var(--bg-dark);
-      color: var(--text-light-primary);
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .about-text h2 {
-      font-size: 2.75rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 24px;
-      color: #ffffff;
-    }
-    .about-text p {
-      font-size: 1.0625rem;
-      color: var(--text-light-secondary);
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-    .about-check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .about-check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      font-size: 1rem;
-      color: var(--text-light-primary);
-      font-weight: 500;
-    }
-    .about-check-item i {
-      color: #4de08e;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .about-image-card {
-      position: relative;
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      border: 1px solid var(--bg-dark-border);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
-    }
+    /* ABOUT */
+    .about-section { padding: 120px 0; background: var(--bg-dark); color: var(--text-light-primary); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-text h2 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 24px; color: #fff; }
+    .about-text p { font-size: 1.0625rem; color: var(--text-light-secondary); line-height: 1.7; margin-bottom: 32px; }
+    .about-check-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .about-check-item { display: flex; align-items: flex-start; gap: 14px; font-size: 1rem; color: var(--text-light-primary); font-weight: 500; }
+    .about-check-item .icon { color: #4de08e; flex-shrink: 0; margin-top: 2px; width: 20px; height: 20px; }
+    .about-image-card { position: relative; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--bg-dark-border); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+    .about-image-card img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* ==========================================================================
-       8. ENTERPRISE CTA BANNER
-       ========================================================================== */
-    .cta-banner-section {
-      padding: 100px 0;
-      background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-green-hover) 100%);
-      color: #ffffff;
-      text-align: center;
-    }
-    .cta-banner-section h2 {
-      font-size: 3rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-    }
-    .cta-banner-section p {
-      font-size: 1.2rem;
-      opacity: 0.9;
-      max-width: 620px;
-      margin: 0 auto 40px auto;
-    }
+    /* CONTACT */
+    .contact-section { padding: 120px 0; background: var(--bg-light-subtle); border-top: 1px solid var(--border-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contact-info h2 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 20px; color: var(--text-dark-primary); }
+    .contact-info p { font-size: 1.0625rem; color: var(--text-dark-secondary); line-height: 1.6; margin-bottom: 32px; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; font-size: 1rem; color: var(--text-dark-primary); }
+    .contact-detail .icon { color: var(--brand-green); flex-shrink: 0; margin-top: 2px; width: 22px; height: 22px; }
+    .contact-detail strong { display: block; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dark-muted); margin-bottom: 2px; font-weight: 600; }
+    .contact-form-card { background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 36px; box-shadow: 0 10px 40px rgba(19,28,45,0.06); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--text-dark-primary); margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 14px; border: 1px solid var(--border-light-strong); border-radius: var(--radius-md); font-family: inherit; font-size: 0.9375rem; color: var(--text-dark-primary); background: var(--bg-light-subtle); transition: var(--t-fast); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--brand-green); background: #fff; box-shadow: 0 0 0 3px var(--brand-green-glow); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .contact-form-card .btn { width: 100%; margin-top: 6px; }
 
-    /* ==========================================================================
-       9. FOOTER
-       ========================================================================== */
-    footer.site-footer {
-      background: var(--bg-dark-panel);
-      color: var(--text-light-muted);
-      padding: 80px 0 40px 0;
-      border-top: 1px solid var(--bg-dark-border);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-      gap: 48px;
-      margin-bottom: 64px;
-    }
-    .footer-brand p {
-      margin-top: 16px;
-      font-size: 0.9375rem;
-      line-height: 1.6;
-      max-width: 320px;
-      color: var(--text-light-secondary);
-    }
-    .footer-col h4 {
-      color: #ffffff;
-      font-size: 0.875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 24px;
-    }
+    /* CTA */
+    .cta-banner-section { padding: 100px 0; background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-green-hover) 100%); color: #fff; text-align: center; }
+    .cta-banner-section h2 { font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .cta-banner-section p { font-size: 1.2rem; opacity: 0.9; max-width: 620px; margin: 0 auto 40px auto; }
+
+    /* FOOTER */
+    footer.site-footer { background: var(--bg-dark-panel); color: var(--text-light-muted); padding: 80px 0 40px 0; border-top: 1px solid var(--bg-dark-border); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 48px; margin-bottom: 64px; }
+    .footer-brand p { margin-top: 16px; font-size: 0.9375rem; line-height: 1.6; max-width: 320px; color: var(--text-light-secondary); }
+    .footer-col h4 { color: #fff; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 24px; }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 12px; }
-    .footer-col a {
-      font-size: 0.9375rem;
-      color: var(--text-light-secondary);
-      transition: var(--transition-fast);
-    }
+    .footer-col a { font-size: 0.9375rem; color: var(--text-light-secondary); transition: var(--t-fast); }
     .footer-col a:hover { color: #4de08e; }
-    .footer-contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.9375rem;
-      color: var(--text-light-secondary);
-      margin-bottom: 14px;
-    }
-    .footer-contact-item i { color: var(--brand-green); flex-shrink: 0; margin-top: 2px; }
-    .footer-bottom {
-      border-top: 1px solid var(--bg-dark-border-subtle);
-      padding-top: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.875rem;
-    }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; font-size: 0.9375rem; color: var(--text-light-secondary); margin-bottom: 14px; }
+    .footer-contact-item .icon { color: var(--brand-green); flex-shrink: 0; margin-top: 2px; width: 18px; height: 18px; }
+    .footer-bottom { border-top: 1px solid var(--bg-dark-border-subtle); padding-top: 32px; text-align: center; font-size: 0.875rem; }
 
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS
-       ========================================================================== */
+    /* BACK TO TOP */
+    .back-to-top { position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--brand-green); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,133,67,0.35); opacity: 0; visibility: hidden; transform: translateY(12px); transition: var(--t-normal); z-index: 900; }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: var(--brand-green-hover); transform: translateY(-2px); }
+    .back-to-top .icon { width: 22px; height: 22px; }
+
+    /* RESPONSIVE */
     @media (max-width: 1024px) {
       .hero-content { grid-template-columns: 1fr; text-align: center; }
       .hero-text p { margin-left: auto; margin-right: auto; }
@@ -770,329 +286,246 @@
       .services-grid { grid-template-columns: repeat(2, 1fr); }
       .projects-grid { grid-template-columns: 1fr; }
       .workflow-steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
+      .container { padding: 0 20px; }
       .nav-menu, .nav-actions .btn { display: none; }
       .mobile-menu-btn { display: block; }
       .section-header h2 { font-size: 2.1rem; }
       .hero-text h1 { font-size: 2.5rem; }
-      .services-grid { grid-template-columns: 1fr; }
-      .workflow-steps-grid { grid-template-columns: 1fr; }
+      .hero-section { padding: 80px 0 90px; }
+      .services-grid, .workflow-steps-grid { grid-template-columns: 1fr; }
+      .spec-list { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .cta-banner-section h2 { font-size: 2.1rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-card, .project-body, .service-card, .workflow-step-card { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==========================================================================
-       1. NAVIGATION BAR
-       ========================================================================== -->
-  <header class="site-header">
+  <!-- Inline SVG icon sprite (no external request) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 4h6l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-2.1 2.6-2.4z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z"/><path d="M19 14l.7 2.3L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.7L19 14z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1z"/><path d="M12 3v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="1"/><path d="M9 6h.01M13 6h.01M9 10h.01M13 10h.01M9 14h.01M13 14h.01M9 22v-4h6v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  </svg>
+
+  <!-- NAV -->
+  <header class="site-header" id="siteHeader">
     <div class="container">
       <a href="#" class="brand-logo">
-        <img src="assets/logo.png" alt="SolarCare Logo">
+        <picture>
+          <source srcset="assets/logo.webp" type="image/webp">
+          <img src="assets/logo.png" alt="SolarCare Logo" width="42" height="34">
+        </picture>
         <span>SolarCare</span>
       </a>
-
-      <!-- Desktop Menu -->
       <ul class="nav-menu">
         <li><a href="#services" class="nav-link">Services</a></li>
         <li><a href="#projects" class="nav-link">Projects Portfolio</a></li>
-        <li><a href="#workflow" class="nav-link">O&M Process</a></li>
-        <li><a href="#about" class="nav-link">Enterprise About</a></li>
+        <li><a href="#workflow" class="nav-link">O&amp;M Process</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
-
       <div class="nav-actions">
         <a href="#contact" class="btn btn-primary">Book Site Audit</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
-          <i data-lucide="menu"></i>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
   <div class="mobile-nav-drawer" id="mobileDrawer">
     <a href="#services" class="mobile-nav-link">Services</a>
     <a href="#projects" class="mobile-nav-link">Projects Portfolio</a>
-    <a href="#workflow" class="mobile-nav-link">O&M Process</a>
-    <a href="#about" class="mobile-nav-link">Enterprise About</a>
+    <a href="#workflow" class="mobile-nav-link">O&amp;M Process</a>
+    <a href="#about" class="mobile-nav-link">About</a>
     <a href="#contact" class="mobile-nav-link">Contact</a>
     <a href="#contact" class="btn btn-primary" style="margin-top: 16px;">Book Site Audit</a>
   </div>
 
-  <!-- ==========================================================================
-       2. HERO SECTION
-       ========================================================================== -->
+  <!-- HERO -->
   <section class="hero-section">
     <div class="hero-bg-media">
-      <img src="assets/hero-bg.png" alt="Solar Power Plant Landscape">
+      <picture>
+        <source srcset="assets/hero-bg.webp" type="image/webp">
+        <img src="assets/hero-bg.jpg" alt="Solar Power Plant Landscape" fetchpriority="high" decoding="async">
+      </picture>
     </div>
     <div class="hero-overlay-gradient"></div>
-
     <div class="container">
       <div class="hero-content">
         <div class="hero-text">
           <div class="section-badge" style="background: rgba(0, 133, 67, 0.2); color: #4de08e; border: 1px solid rgba(0,133,67,0.4);">
-            <i data-lucide="shield-check"></i> Utility-Scale Solar O&M Platform
+            <svg class="icon"><use href="#i-shield"/></svg> Utility-Scale Solar O&amp;M Platform
           </div>
-          <h1>Utility-Grade O&M. <span>Maximized Yield.</span></h1>
-          <p>SolarCare delivers enterprise-grade Operation & Maintenance (O&M) and AMC solutions for utility-scale and commercial solar power plants across India.</p>
-
+          <h1>Utility-Grade O&amp;M. <span>Maximized Yield.</span></h1>
+          <p>SolarCare delivers enterprise-grade Operation &amp; Maintenance (O&amp;M) and AMC solutions for utility-scale and commercial solar power plants across India.</p>
           <div class="hero-cta-group">
-            <a href="#contact" class="btn btn-primary">
-              Book Free Site Audit <i data-lucide="arrow-right"></i>
-            </a>
-            <a href="#projects" class="btn btn-secondary">
-              <i data-lucide="folder-git-2"></i> View Managed Portfolio
-            </a>
+            <a href="#contact" class="btn btn-primary">Book Free Site Audit <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            <a href="#projects" class="btn btn-secondary"><svg class="icon"><use href="#i-folder"/></svg> View Managed Portfolio</a>
           </div>
         </div>
-
-        <!-- Live SCADA Status Widget -->
         <div class="hero-scada-card">
           <div class="scada-header">
             <div>
               <div style="font-size: 0.75rem; color: var(--text-light-muted); font-family: 'JetBrains Mono';">SCADA LIVE FEED</div>
               <div style="font-weight: 700; color: #ffffff;">Surat Solar Park Complex</div>
             </div>
-            <div class="scada-status">
-              <span class="status-dot"></span> LIVE 24x7
-            </div>
+            <div class="scada-status"><span class="status-dot"></span> LIVE 24x7</div>
           </div>
-
           <div class="scada-metrics-grid">
-            <div class="scada-metric-box">
-              <div class="scada-metric-label">Active PR Ratio</div>
-              <div class="scada-metric-value">82.4%</div>
-            </div>
-            <div class="scada-metric-box">
-              <div class="scada-metric-label">Daily Yield</div>
-              <div class="scada-metric-value">482.6 MWh</div>
-            </div>
-            <div class="scada-metric-box">
-              <div class="scada-metric-label">Plant Availability</div>
-              <div class="scada-metric-value">99.8%</div>
-            </div>
-            <div class="scada-metric-box">
-              <div class="scada-metric-label">Mean MTTR</div>
-              <div class="scada-metric-value">&lt; 45 Mins</div>
-            </div>
+            <div class="scada-metric-box"><div class="scada-metric-label">Active PR Ratio</div><div class="scada-metric-value">82.4%</div></div>
+            <div class="scada-metric-box"><div class="scada-metric-label">Daily Yield</div><div class="scada-metric-value">482.6 MWh</div></div>
+            <div class="scada-metric-box"><div class="scada-metric-label">Plant Availability</div><div class="scada-metric-value">99.8%</div></div>
+            <div class="scada-metric-box"><div class="scada-metric-label">Mean MTTR</div><div class="scada-metric-value">&lt; 45 Mins</div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       3. ENTERPRISE PROOF / METRICS BAR
-       ========================================================================== -->
+  <!-- METRICS -->
   <section class="metrics-bar">
     <div class="container">
       <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-val">100+ MW</div>
-          <div class="metric-lbl">Total Capacity Managed</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">5+ Yrs</div>
-          <div class="metric-lbl">Utility O&M Track Record</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">24×7</div>
-          <div class="metric-lbl">SCADA Operations Center</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">&lt; 2 Hrs</div>
-          <div class="metric-lbl">Emergency Rapid On-Site Response</div>
-        </div>
+        <div class="metric-card"><div class="metric-val">100+ MW</div><div class="metric-lbl">Total Capacity Managed</div></div>
+        <div class="metric-card"><div class="metric-val">5+ Yrs</div><div class="metric-lbl">Utility O&amp;M Track Record</div></div>
+        <div class="metric-card"><div class="metric-val">24×7</div><div class="metric-lbl">SCADA Operations Center</div></div>
+        <div class="metric-card"><div class="metric-val">&lt; 2 Hrs</div><div class="metric-lbl">Emergency Rapid On-Site Response</div></div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       4. SERVICES / CAPABILITIES SECTION
-       ========================================================================== -->
+  <!-- SERVICES -->
   <section class="services-section" id="services">
     <div class="container">
       <div class="section-header">
-        <div class="section-badge">
-          <i data-lucide="zap"></i> Technical Capabilities
-        </div>
-        <h2>Enterprise O&M & AMC Services</h2>
+        <div class="section-badge"><svg class="icon"><use href="#i-zap"/></svg> Technical Capabilities</div>
+        <h2>Enterprise O&amp;M &amp; AMC Services</h2>
         <p>End-to-end solar engineering solutions designed to protect assets, ensure high availability, and maximize plant performance ratio (PR).</p>
       </div>
-
       <div class="services-grid">
-        <!-- 1 -->
-        <div class="service-card">
-          <div>
-            <div class="service-icon-box"><i data-lucide="wrench"></i></div>
-            <h3>Preventive Maintenance</h3>
-            <p>Scheduled rigorous inspections, thermal imaging, and mechanical testing to prevent equipment degradation and eliminate unscheduled downtime.</p>
-          </div>
-        </div>
-        <!-- 2 -->
-        <div class="service-card">
-          <div>
-            <div class="service-icon-box"><i data-lucide="sparkles"></i></div>
-            <h3>Solar Module Cleaning</h3>
-            <p>Automated and manual high-efficiency module cleaning protocols removing dust, soiling, and bird droppings to sustain maximum irradiance capture.</p>
-          </div>
-        </div>
-        <!-- 3 -->
-        <div class="service-card">
-          <div>
-            <div class="service-icon-box"><i data-lucide="activity"></i></div>
-            <h3>24×7 SCADA Monitoring</h3>
-            <p>Real-time continuous plant monitoring from our centralized operations desk to detect string losses, inverter trips, and grid anomalies instantly.</p>
-          </div>
-        </div>
-        <!-- 4 -->
-        <div class="service-card">
-          <div>
-            <div class="service-icon-box"><i data-lucide="siren"></i></div>
-            <h3>Emergency Breakdown Support</h3>
-            <p>Rapid dispatch engineering teams equipped with diagnostic tools to resolve critical inverter, transformer, and HT breaker faults swiftly.</p>
-          </div>
-        </div>
-        <!-- 5 -->
-        <div class="service-card">
-          <div>
-            <div class="service-icon-box"><i data-lucide="cpu"></i></div>
-            <h3>Inverter & Transformer AMC</h3>
-            <p>Comprehensive OEM-compliant maintenance for central/string inverters, oil/dry transformers, VCBs, and HT power distribution panels.</p>
-          </div>
-        </div>
-        <!-- 6 -->
-        <div class="service-card">
-          <div>
-            <div class="service-icon-box"><i data-lucide="bar-chart-3"></i></div>
-            <h3>Performance Ratio (PR) Analysis</h3>
-            <p>Monthly deep-dive generation auditing, degradation modeling, and yield optimization reports delivered to asset owners.</p>
-          </div>
-        </div>
+        <div class="service-card"><div class="service-icon-box"><svg class="icon"><use href="#i-wrench"/></svg></div><h3>Preventive Maintenance</h3><p>Scheduled rigorous inspections, thermal imaging, and mechanical testing to prevent equipment degradation and eliminate unscheduled downtime.</p></div>
+        <div class="service-card"><div class="service-icon-box"><svg class="icon"><use href="#i-sparkles"/></svg></div><h3>Solar Module Cleaning</h3><p>Automated and manual high-efficiency module cleaning protocols removing dust, soiling, and bird droppings to sustain maximum irradiance capture.</p></div>
+        <div class="service-card"><div class="service-icon-box"><svg class="icon"><use href="#i-activity"/></svg></div><h3>24×7 SCADA Monitoring</h3><p>Real-time continuous plant monitoring from our centralized operations desk to detect string losses, inverter trips, and grid anomalies instantly.</p></div>
+        <div class="service-card"><div class="service-icon-box"><svg class="icon"><use href="#i-siren"/></svg></div><h3>Emergency Breakdown Support</h3><p>Rapid dispatch engineering teams equipped with diagnostic tools to resolve critical inverter, transformer, and HT breaker faults swiftly.</p></div>
+        <div class="service-card"><div class="service-icon-box"><svg class="icon"><use href="#i-cpu"/></svg></div><h3>Inverter &amp; Transformer AMC</h3><p>Comprehensive OEM-compliant maintenance for central/string inverters, oil/dry transformers, VCBs, and HT power distribution panels.</p></div>
+        <div class="service-card"><div class="service-icon-box"><svg class="icon"><use href="#i-chart"/></svg></div><h3>Performance Ratio (PR) Analysis</h3><p>Monthly deep-dive generation auditing, degradation modeling, and yield optimization reports delivered to asset owners.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       5. FEATURED PROJECTS PORTFOLIO (WITH DEEP DETAILS)
-       ========================================================================== -->
+  <!-- PROJECTS -->
   <section class="projects-section" id="projects">
     <div class="container">
       <div class="section-header">
-        <div class="section-badge">
-          <i data-lucide="briefcase"></i> Track Record
-        </div>
+        <div class="section-badge"><svg class="icon"><use href="#i-briefcase"/></svg> Track Record</div>
         <h2>Projects Under Management</h2>
-        <p>Explore high-capacity solar plants across Gujarat operated under SolarCare O&M contracts.</p>
+        <p>Explore high-capacity solar plants across Gujarat operated under SolarCare O&amp;M contracts.</p>
       </div>
-
       <div class="projects-grid">
-        <!-- Project 1 -->
         <div class="project-card">
           <div class="project-image-wrapper">
-            <img src="assets/project-tata.png" alt="Tata Power Solar Plant">
+            <picture><source srcset="assets/project-tata.webp" type="image/webp"><img src="assets/project-tata.jpg" alt="Tata Power Solar Plant" loading="lazy" decoding="async" width="617" height="650"></picture>
             <div class="project-capacity-tag">12 MW Utility</div>
           </div>
           <div class="project-body">
             <h3>Tata Power Solar Plant</h3>
-            <div class="project-location"><i data-lucide="map-pin"></i> Zagadiya, Bharuch, Gujarat</div>
-            <p class="project-description">Comprehensive O&M and preventive maintenance contract ensuring high availability and peak energy yield for a 12 MW ground-mounted utility plant.</p>
-
-            <button class="project-details-btn" onclick="toggleSpec('spec-1', this)">
-              <span>View Technical Specifications</span> <i data-lucide="chevron-down"></i>
-            </button>
-
+            <div class="project-location"><svg class="icon"><use href="#i-pin"/></svg> Zagadiya, Bharuch, Gujarat</div>
+            <p class="project-description">Comprehensive O&amp;M and preventive maintenance contract ensuring high availability and peak energy yield for a 12 MW ground-mounted utility plant.</p>
+            <button class="project-details-btn" data-spec="spec-1"><span>View Technical Specifications</span> <svg class="icon"><use href="#i-chevron"/></svg></button>
             <div class="project-spec-drawer" id="spec-1">
               <ul class="spec-list">
-                <li><i data-lucide="check-circle-2"></i> 11kV Substation Maintenance</li>
-                <li><i data-lucide="check-circle-2"></i> Central Inverter Overhaul</li>
-                <li><i data-lucide="check-circle-2"></i> Weekly Robotic Cleaning</li>
-                <li><i data-lucide="check-circle-2"></i> Thermographic Inspections</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> 11kV Substation Maintenance</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Central Inverter Overhaul</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Weekly Robotic Cleaning</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Thermographic Inspections</li>
               </ul>
             </div>
           </div>
         </div>
-
-        <!-- Project 2 -->
         <div class="project-card">
           <div class="project-image-wrapper">
-            <img src="assets/project-recare.png" alt="Recare Electric Solar Plant">
+            <picture><source srcset="assets/project-recare.webp" type="image/webp"><img src="assets/project-recare.jpg" alt="Recare Electric Solar Plant" loading="lazy" decoding="async" width="487" height="465"></picture>
             <div class="project-capacity-tag">16 MW Utility</div>
           </div>
           <div class="project-body">
             <h3>Recare Electric Solar Park</h3>
-            <div class="project-location"><i data-lucide="map-pin"></i> Sunevkhurd, Gujarat</div>
+            <div class="project-location"><svg class="icon"><use href="#i-pin"/></svg> Sunevkhurd, Gujarat</div>
             <p class="project-description">Full-scope Annual Maintenance Contract (AMC) managing HT panel distribution, SCADA telemetry, transformer health, and vegetation control.</p>
-
-            <button class="project-details-btn" onclick="toggleSpec('spec-2', this)">
-              <span>View Technical Specifications</span> <i data-lucide="chevron-down"></i>
-            </button>
-
+            <button class="project-details-btn" data-spec="spec-2"><span>View Technical Specifications</span> <svg class="icon"><use href="#i-chevron"/></svg></button>
             <div class="project-spec-drawer" id="spec-2">
               <ul class="spec-list">
-                <li><i data-lucide="check-circle-2"></i> 24x7 SCADA Integration</li>
-                <li><i data-lucide="check-circle-2"></i> Transformer Oil Testing</li>
-                <li><i data-lucide="check-circle-2"></i> VCB & Switchyard O&M</li>
-                <li><i data-lucide="check-circle-2"></i> Daily Generation Audits</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> 24x7 SCADA Integration</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Transformer Oil Testing</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> VCB &amp; Switchyard O&amp;M</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Daily Generation Audits</li>
               </ul>
             </div>
           </div>
         </div>
-
-        <!-- Project 3 -->
         <div class="project-card">
           <div class="project-image-wrapper">
-            <img src="assets/project-sunsnatch.png" alt="Sunsnatch Solar Park">
+            <picture><source srcset="assets/project-sunsnatch.webp" type="image/webp"><img src="assets/project-sunsnatch.jpg" alt="Sunsnatch Solar Park" loading="lazy" decoding="async" width="455" height="571"></picture>
             <div class="project-capacity-tag">6.9 MW Industrial</div>
           </div>
           <div class="project-body">
             <h3>Sunsnatch Solar Project</h3>
-            <div class="project-location"><i data-lucide="map-pin"></i> Afva, Gujarat</div>
+            <div class="project-location"><svg class="icon"><use href="#i-pin"/></svg> Afva, Gujarat</div>
             <p class="project-description">End-to-end solar asset management including string testing, earthing resistance audits, and breakdown rapid response.</p>
-
-            <button class="project-details-btn" onclick="toggleSpec('spec-3', this)">
-              <span>View Technical Specifications</span> <i data-lucide="chevron-down"></i>
-            </button>
-
+            <button class="project-details-btn" data-spec="spec-3"><span>View Technical Specifications</span> <svg class="icon"><use href="#i-chevron"/></svg></button>
             <div class="project-spec-drawer" id="spec-3">
               <ul class="spec-list">
-                <li><i data-lucide="check-circle-2"></i> String I-V Curve Testing</li>
-                <li><i data-lucide="check-circle-2"></i> Module Washing Routine</li>
-                <li><i data-lucide="check-circle-2"></i> Earth Pit Maintenance</li>
-                <li><i data-lucide="check-circle-2"></i> OEM Warranty Management</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> String I-V Curve Testing</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Module Washing Routine</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Earth Pit Maintenance</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> OEM Warranty Management</li>
               </ul>
             </div>
           </div>
         </div>
-
-        <!-- Project 4 -->
         <div class="project-card">
           <div class="project-image-wrapper">
-            <img src="assets/project-pahal.png" alt="Pahal Solar Park">
+            <picture><source srcset="assets/project-pahal.webp" type="image/webp"><img src="assets/project-pahal.jpg" alt="Pahal Solar Park" loading="lazy" decoding="async" width="462" height="660"></picture>
             <div class="project-capacity-tag">8 MW Utility</div>
           </div>
           <div class="project-body">
             <h3>Pahal Solar Installation</h3>
-            <div class="project-location"><i data-lucide="map-pin"></i> Zagadiya, Gujarat</div>
-            <p class="project-description">Turnkey O&M operations focusing on electrical safety compliance, DP structure care, and peak generation reliability.</p>
-
-            <button class="project-details-btn" onclick="toggleSpec('spec-4', this)">
-              <span>View Technical Specifications</span> <i data-lucide="chevron-down"></i>
-            </button>
-
+            <div class="project-location"><svg class="icon"><use href="#i-pin"/></svg> Zagadiya, Gujarat</div>
+            <p class="project-description">Turnkey O&amp;M operations focusing on electrical safety compliance, DP structure care, and peak generation reliability.</p>
+            <button class="project-details-btn" data-spec="spec-4"><span>View Technical Specifications</span> <svg class="icon"><use href="#i-chevron"/></svg></button>
             <div class="project-spec-drawer" id="spec-4">
               <ul class="spec-list">
-                <li><i data-lucide="check-circle-2"></i> DP Structure Maintenance</li>
-                <li><i data-lucide="check-circle-2"></i> HT Cable Insulation Test</li>
-                <li><i data-lucide="check-circle-2"></i> Scheduled Panel Wash</li>
-                <li><i data-lucide="check-circle-2"></i> Monthly PR Reporting</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> DP Structure Maintenance</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> HT Cable Insulation Test</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Scheduled Panel Wash</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Monthly PR Reporting</li>
               </ul>
             </div>
           </div>
@@ -1101,129 +534,106 @@
     </div>
   </section>
 
-  <!-- ==========================================================================
-       6. HOW IT WORKS / EXECUTION WORKFLOW
-       ========================================================================== -->
+  <!-- WORKFLOW -->
   <section class="workflow-section" id="workflow">
     <div class="container">
       <div class="section-header">
-        <div class="section-badge">
-          <i data-lucide="layers"></i> Structured Methodology
-        </div>
-        <h2>Our 9-Step O&M Workflow</h2>
+        <div class="section-badge"><svg class="icon"><use href="#i-layers"/></svg> Structured Methodology</div>
+        <h2>Our O&amp;M Workflow</h2>
         <p>A rigorous engineering process built to maximize plant lifespan and revenue performance.</p>
       </div>
-
       <div class="workflow-steps-grid">
-        <div class="workflow-step-card">
-          <div class="step-idx">01</div>
-          <h3>Site Inspection</h3>
-          <p>Comprehensive baseline visual & thermal inspection of the entire solar plant layout.</p>
-        </div>
-        <div class="workflow-step-card">
-          <div class="step-idx">02</div>
-          <h3>Health Assessment</h3>
-          <p>In-depth audit of historical generation data, PR ratio, and equipment degradation trends.</p>
-        </div>
-        <div class="workflow-step-card">
-          <div class="step-idx">03</div>
-          <h3>Preventive Maintenance</h3>
-          <p>Scheduled maintenance of inverters, transformers, HT panels, and grounding systems.</p>
-        </div>
-        <div class="workflow-step-card">
-          <div class="step-idx">04</div>
-          <h3>24x7 Telemetry</h3>
-          <p>Continuous SCADA data telemetry monitoring with automated threshold alarm alerts.</p>
-        </div>
-        <div class="workflow-step-card">
-          <div class="step-idx">05</div>
-          <h3>Fault Detection</h3>
-          <p>Proactive thermography and string testing to isolate underperforming modules quickly.</p>
-        </div>
-        <div class="workflow-step-card">
-          <div class="step-idx">06</div>
-          <h3>Rapid Repair</h3>
-          <p>Fast on-site engineering intervention to resolve faults and restore peak power output.</p>
-        </div>
+        <div class="workflow-step-card"><div class="step-idx">01</div><h3>Site Inspection</h3><p>Comprehensive baseline visual &amp; thermal inspection of the entire solar plant layout.</p></div>
+        <div class="workflow-step-card"><div class="step-idx">02</div><h3>Health Assessment</h3><p>In-depth audit of historical generation data, PR ratio, and equipment degradation trends.</p></div>
+        <div class="workflow-step-card"><div class="step-idx">03</div><h3>Preventive Maintenance</h3><p>Scheduled maintenance of inverters, transformers, HT panels, and grounding systems.</p></div>
+        <div class="workflow-step-card"><div class="step-idx">04</div><h3>24x7 Telemetry</h3><p>Continuous SCADA data telemetry monitoring with automated threshold alarm alerts.</p></div>
+        <div class="workflow-step-card"><div class="step-idx">05</div><h3>Fault Detection</h3><p>Proactive thermography and string testing to isolate underperforming modules quickly.</p></div>
+        <div class="workflow-step-card"><div class="step-idx">06</div><h3>Rapid Repair</h3><p>Fast on-site engineering intervention to resolve faults and restore peak power output.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       7. ABOUT & ENTERPRISE COMPLIANCE
-       ========================================================================== -->
+  <!-- ABOUT -->
   <section class="about-section" id="about">
     <div class="container">
       <div class="about-grid">
         <div class="about-text">
-          <div class="section-badge" style="background: rgba(0, 133, 67, 0.2); color: #4de08e; border: 1px solid rgba(0,133,67,0.4);">
-            <i data-lucide="building-2"></i> Corporate Profile
-          </div>
+          <div class="section-badge" style="background: rgba(0, 133, 67, 0.2); color: #4de08e; border: 1px solid rgba(0,133,67,0.4);"><svg class="icon"><use href="#i-building"/></svg> Corporate Profile</div>
           <h2>Built for Utility &amp; Commercial Solar Asset Owners</h2>
           <p>SolarCare is a professional solar maintenance and engineering platform dedicated to preserving solar capital assets. We combine certified field technicians, advanced SCADA monitoring, and transparent service reporting.</p>
-
-          <div class="about-check-list">
-            <div class="about-check-item">
-              <i data-lucide="check-circle-2"></i>
-              <span><strong>End-to-End Asset Protection:</strong> Cleaning, testing, inverter AMC, and switchyard care.</span>
-            </div>
-            <div class="about-check-item">
-              <i data-lucide="check-circle-2"></i>
-              <span><strong>Certified Engineers:</strong> ISO-compliant safety practices and experienced high-voltage technicians.</span>
-            </div>
-            <div class="about-check-item">
-              <i data-lucide="check-circle-2"></i>
-              <span><strong>Transparent Digital Audit:</strong> Before-and-after photographic proof and monthly PR performance reports.</span>
-            </div>
-          </div>
+          <ul class="about-check-list">
+            <li class="about-check-item"><svg class="icon"><use href="#i-check"/></svg><span><strong>End-to-End Asset Protection:</strong> Cleaning, testing, inverter AMC, and switchyard care.</span></li>
+            <li class="about-check-item"><svg class="icon"><use href="#i-check"/></svg><span><strong>Certified Engineers:</strong> ISO-compliant safety practices and experienced high-voltage technicians.</span></li>
+            <li class="about-check-item"><svg class="icon"><use href="#i-check"/></svg><span><strong>Transparent Digital Audit:</strong> Before-and-after photographic proof and monthly PR performance reports.</span></li>
+          </ul>
         </div>
-
         <div class="about-image-card">
-          <img src="assets/engineer.jpg" alt="SolarCare Engineers inspecting solar field">
+          <picture><source srcset="assets/engineer.webp" type="image/webp"><img src="assets/engineer.jpg" alt="SolarCare Engineers inspecting solar field" loading="lazy" decoding="async" width="1200" height="675"></picture>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       8. ENTERPRISE CTA BANNER
-       ========================================================================== -->
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-badge"><svg class="icon"><use href="#i-mail"/></svg> Get In Touch</div>
+          <h2>Request a Site Audit &amp; AMC Proposal</h2>
+          <p>Share your plant details and our engineering team will reach out within one business day with a customized O&amp;M or AMC proposal.</p>
+          <div class="contact-detail"><svg class="icon"><use href="#i-mail"/></svg><div><strong>Email</strong>support.solarcare@gmail.com</div></div>
+          <div class="contact-detail"><svg class="icon"><use href="#i-phone"/></svg><div><strong>Phone</strong>+91 91064 31443</div></div>
+          <div class="contact-detail"><svg class="icon"><use href="#i-pin"/></svg><div><strong>Headquarters</strong>Marvella Corridors Complex, 416, Vesu, Surat, Gujarat 395007</div></div>
+        </div>
+        <form class="contact-form-card" id="auditForm">
+          <div class="form-row">
+            <div class="form-group"><label for="name">Full Name</label><input id="name" name="name" type="text" required placeholder="Your name"></div>
+            <div class="form-group"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required placeholder="+91 ..."></div>
+          </div>
+          <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
+          <div class="form-row">
+            <div class="form-group"><label for="capacity">Plant Capacity</label><input id="capacity" name="capacity" type="text" placeholder="e.g. 12 MW"></div>
+            <div class="form-group"><label for="location">Location</label><input id="location" name="location" type="text" placeholder="City, State"></div>
+          </div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us about your plant and the services you need..."></textarea></div>
+          <button type="submit" class="btn btn-primary">Send Audit Request <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
   <section class="cta-banner-section">
     <div class="container">
       <h2>Maximize Your Solar Plant Yield Today</h2>
       <p>Schedule a comprehensive on-site engineering audit with SolarCare experts.</p>
-      <a href="#contact" class="btn btn-secondary btn-lg" style="background: #ffffff; color: var(--brand-green); font-weight: 700;">
-        Request Site Audit &amp; AMC Proposal
-      </a>
+      <a href="#contact" class="btn" style="background: #ffffff; color: var(--brand-green); font-weight: 700;">Request Site Audit &amp; AMC Proposal</a>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       9. FOOTER
-       ========================================================================== -->
-  <footer class="site-footer" id="contact">
+  <!-- FOOTER -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#" class="brand-logo" style="color: #ffffff;">
-            <img src="assets/logo.png" alt="SolarCare Logo">
+            <picture><source srcset="assets/logo.webp" type="image/webp"><img src="assets/logo.png" alt="SolarCare Logo" width="42" height="34"></picture>
             <span>SolarCare</span>
           </a>
-          <p>Enterprise solar operation & maintenance platform designed for utility-scale solar plants and industrial solar installations across India.</p>
+          <p>Enterprise solar operation &amp; maintenance platform designed for utility-scale solar plants and industrial solar installations across India.</p>
         </div>
-
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul>
             <li><a href="#services">Services</a></li>
             <li><a href="#projects">Managed Portfolio</a></li>
-            <li><a href="#workflow">O&M Methodology</a></li>
+            <li><a href="#workflow">O&amp;M Methodology</a></li>
             <li><a href="#about">Corporate About</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
-          <h4>O&M Services</h4>
+          <h4>O&amp;M Services</h4>
           <ul>
             <li><a href="#services">Preventive Maintenance</a></li>
             <li><a href="#services">SCADA Telemetry</a></li>
@@ -1231,57 +641,85 @@
             <li><a href="#services">Module Cleaning</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <h4>Headquarters</h4>
-          <div class="footer-contact-item">
-            <i data-lucide="mail"></i>
-            <span>support.solarcare@gmail.com</span>
-          </div>
-          <div class="footer-contact-item">
-            <i data-lucide="phone"></i>
-            <span>+91 91064 31443</span>
-          </div>
-          <div class="footer-contact-item">
-            <i data-lucide="map-pin"></i>
-            <span>Marvella Corridors Complex, 416, Vesu, Surat, Gujarat 395007</span>
-          </div>
+          <div class="footer-contact-item"><svg class="icon"><use href="#i-mail"/></svg><span>support.solarcare@gmail.com</span></div>
+          <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span>+91 91064 31443</span></div>
+          <div class="footer-contact-item"><svg class="icon"><use href="#i-pin"/></svg><span>Marvella Corridors Complex, 416, Vesu, Surat, Gujarat 395007</span></div>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <div>© 2026 SolarCare Engineering Pvt. Ltd. All rights reserved.</div>
-        <div>Utility-Grade Solar Asset Protection</div>
-      </div>
+      <div class="footer-bottom">Utility-Grade Solar Asset Protection</div>
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
+
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
-
-    // Mobile Drawer Toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('active');
-    });
-
-    // Close drawer when clicking link
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('active');
+    (function () {
+      // Mobile drawer
+      var btn = document.getElementById('mobileMenuBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      btn.addEventListener('click', function () {
+        var open = drawer.classList.toggle('active');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-    });
+      drawer.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { drawer.classList.remove('active'); btn.setAttribute('aria-expanded', 'false'); });
+      });
 
-    // Toggle Project Spec Drawers
-    function toggleSpec(id, btn) {
-      const specDrawer = document.getElementById(id);
-      specDrawer.classList.toggle('active');
-      btn.classList.toggle('open');
-    }
+      // Project spec toggles
+      document.querySelectorAll('.project-details-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var spec = document.getElementById(b.getAttribute('data-spec'));
+          spec.classList.toggle('active');
+          b.classList.toggle('open');
+        });
+      });
+
+      // Header shadow on scroll + back-to-top
+      var header = document.getElementById('siteHeader');
+      var toTop = document.getElementById('backToTop');
+      function onScroll() {
+        var y = window.scrollY;
+        header.classList.toggle('scrolled', y > 8);
+        toTop.classList.toggle('show', y > 600);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      // Scrollspy for nav
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+      var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              var id = '#' + e.target.id;
+              links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === id); });
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(function (s) { io.observe(s); });
+      }
+
+      // Contact form -> mailto
+      var form = document.getElementById('auditForm');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = function (id) { return document.getElementById(id).value.trim(); };
+        var subject = encodeURIComponent('Site Audit Request — ' + (v('name') || 'New Enquiry'));
+        var body = encodeURIComponent(
+          'Name: ' + v('name') + '\n' +
+          'Phone: ' + v('phone') + '\n' +
+          'Email: ' + v('email') + '\n' +
+          'Plant Capacity: ' + v('capacity') + '\n' +
+          'Location: ' + v('location') + '\n' +
+          'Message: ' + v('message')
+        );
+        window.location.href = 'mailto:support.solarcare@gmail.com?subject=' + subject + '&body=' + body;
+      });
+    })();
   </script>
 </body>
 </html>
